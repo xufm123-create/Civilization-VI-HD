@@ -133,7 +133,7 @@
       .reduce(function (n, g) { return n + g.items.length }, 0) : 0;
 
     var theme = THEME[state.ver] || THEME["2.0"];
-    var h = '<section class="cover" style="--scene:url(' + theme[0] + ')">';
+    var h = '<section class="cover" style="--scene:url(' + new URL(theme[0],document.baseURI).href + ')">';
     h += '<div class="cover-inner"><div>';
     h += '<p class="eyebrow">Civilization VI · ' + state.ver + " · " + meta.tag + "</p>";
     h += '<h1 class="hero-title"><span class="hero-cn">和而不同</span><span class="hero-en">Harmony in Diversity</span></h1>';
