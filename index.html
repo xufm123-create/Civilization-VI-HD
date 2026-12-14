@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Civilization VI · HD — 和而不同 模组资料库</title>
+<meta name="description" content="文明6《和而不同》大型模组 2.0 / 2.1 / 2.2 三版本资料库：文明与领袖、世界奇观、区域建筑、单位改良、科技市政、政策与信仰、城邦。" />
+<link rel="icon" href="civ_icon.ico" data-old="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23090d15'/%3E%3Cpath d='M16 5l3.2 6.8 7.3 1-5.4 5.1 1.4 7.3L16 21.8 9.5 25.2l1.4-7.3L5.5 12.8l7.3-1z' fill='none' stroke='%23c8a45c' stroke-width='1.6'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/css/site.css" />
+<link rel="stylesheet" href="assets/css/atlas.css" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#/" aria-label="返回首页">
+    <img class="brand-mark" src="assets/img/ui/civ-mark.png" alt="" aria-hidden="true" />
+    <span class="brand-txt"><b>和而不同</b><i>HD Database</i></span>
+  </a>
+  <nav class="crumbs" id="crumbs" aria-label="位置"></nav>
+  <div class="ver-switch" id="verSwitch" aria-label="版本切换"></div>
+  <div class="tools">
+    <button class="searchbtn" id="searchBtn" type="button" aria-label="搜索">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.8 12.8L17 17" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+      <span>搜索资料库</span><kbd>/</kbd>
+    </button>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer class="foot" id="foot">
+  <div class="foot-inner">
+    <div class="foot-col">
+      <h5>关于本资料库</h5>
+      <p>收录《和而不同》2.0、2.1、2.2 三个版本的公告、能力与资源。条目详情标明可核对的资料或图片出处。</p>
+    </div>
+    <div class="foot-col">
+      <h5>版本来源</h5>
+      <ul class="foot-links">
+        <li><a href="https://b23.tv/01JcGKG" target="_blank" rel="noopener">v2.0 版本介绍（B站）</a></li>
+        <li><a href="https://b23.tv/tDPr2do" target="_blank" rel="noopener">v2.1 版本介绍（B站）</a></li>
+        <li><a href="https://b23.tv/Z5aVVoF" target="_blank" rel="noopener">v2.2 版本介绍（B站）</a></li>
+        <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2465378070" target="_blank" rel="noopener">和而不同制作组 · 创意工坊</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h5>资料与图片</h5>
+      <ul class="foot-links">
+        <li><a href="https://github.com/XHH-Coco/Civ6HarmonyInDiversity" target="_blank" rel="noopener">和而不同制作组 · 源码</a></li>
+        <li><a href="https://www.civilopedia.net/zh-CN/gathering-storm/" target="_blank" rel="noopener">文明百科 · 风云变幻</a></li>
+        <li><a href="https://web.xiaoheihe.cn/wiki/home?wiki_id=289070&is_share=1" target="_blank" rel="noopener">小黑盒 · 文明VI 数据库</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot-note">本站为非商用玩家资料整理。游戏美术归 Firaxis Games / 2K，模组美术归各制作组。封面采用用户提供的主题图。</p>
+</footer>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-veil" data-close></div>
+  <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <button class="drawer-x" data-close aria-label="关闭">×</button>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+</div>
+
+<div class="searchp" id="searchp" hidden>
+  <div class="searchp-veil" data-sclose></div>
+  <div class="searchp-box" role="dialog" aria-modal="true">
+    <div class="searchp-head">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.8 12.8L17 17" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索领袖、奇观、区域、信条、政策…" autocomplete="off" />
+      <kbd>ESC</kbd>
+    </div>
+    <div class="searchp-meta" id="searchMeta"></div>
+    <div class="searchp-list" id="searchList"></div>
+  </div>
+</div>
+
+<button class="totop" id="totop" aria-label="回到顶部">↑</button>
+
+<aside class="bgm" id="homeMusic" aria-label="主页背景音乐" hidden>
+  <button class="bgm-summary" type="button" aria-label="背景音乐与音量" title="背景音乐与音量" aria-expanded="false" aria-controls="bgmPanel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="sound" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="silent" d="m17 10 5 5m0-5-5 5"/></svg></button>
+  <div class="bgm-panel" id="bgmPanel" hidden>
+    <strong>Sogno di Volare</strong>
+    <audio id="bgmMedia" loop preload="metadata"></audio>
+    <div class="bgm-controls"><button id="bgmPlay" type="button">播放</button>
+      <input aria-label="音量" id="bgmVolume" type="range" min="0" max="100" value="20">
+      <output id="bgmLevel" for="bgmVolume">20%</output>
+    </div>
+    <p class="bgm-status" id="bgmStatus" role="status"></p>
+    <button id="importMusic">选择本机音频</button><input type="file" accept="audio/*" hidden id="musicFile">
+    <button id="resetMusic" type="button" hidden>恢复主题曲</button>
+  </div>
+</aside>
+
+<script src="data/data.js"></script>
+<script src="data/font-icons.js"></script>
+<script src="data/media-manifest.js"></script>
+<script src="data/hd-building-icons.js"></script>
+<script src="data/civ-versions.js"></script>
+<script src="data/resource-catalog.js"></script>
+<script src="assets/js/encyclopedia.js"></script>
+<script src="data/world-map.js"></script>
+<script src="data/world-geometry.js"></script>
+<script src="data/world-civilizations.js"></script>
+<script src="assets/js/worldmap.js"></script>
+<script src="data/center-buildings.js"></script>
+<script src="data/units-improvements.js"></script>
+<script src="data/unit-reference.js"></script>
+<script src="data/promotion-trees.js"></script>
+<script src="data/vanilla-wonders.js"></script>
+<script src="data/district-trees.js"></script>
+<script src="assets/js/guide.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/home-music.js?v=4" defer></script>
+</body>
+</html>
+
